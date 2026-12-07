@@ -33,12 +33,11 @@
 <text x="1162.0" y="84.0" font-size="13" text-anchor="start" font-weight="400" fill="#1E2A38">название: Строка</text>
 <text x="1162.0" y="105.0" font-size="13" text-anchor="start" font-weight="400" fill="#1E2A38">весПорции: Граммы</text>
 <text x="1162.0" y="126.0" font-size="13" text-anchor="start" font-weight="400" fill="#1E2A38">активно: Да/Нет</text>
-<rect x="40.0" y="255.0" width="270.0" height="107.0" rx="3" fill="#FFFFFF" stroke="#0F2E57" stroke-width="1.8"/>
+<rect x="40.0" y="255.0" width="270.0" height="86.0" rx="3" fill="#FFFFFF" stroke="#0F2E57" stroke-width="1.8"/>
 <rect x="40.0" y="255.0" width="270.0" height="34.0" rx="3" fill="#E6EEF5" stroke="#0F2E57" stroke-width="1.8"/>
 <text x="175.0" y="278.0" font-size="15" text-anchor="middle" font-weight="700" fill="#0F2E57">Студент</text>
 <text x="52.0" y="309.0" font-size="13" text-anchor="start" font-weight="400" fill="#1E2A38">телефон: Строка</text>
-<text x="52.0" y="330.0" font-size="13" text-anchor="start" font-weight="400" fill="#1E2A38">имя: Строка</text>
-<text x="52.0" y="351.0" font-size="13" text-anchor="start" font-weight="400" fill="#1E2A38">telegramId: Строка [0..1]</text>
+<text x="52.0" y="330.0" font-size="13" text-anchor="start" font-weight="400" fill="#1E2A38">telegramId: Строка [0..1]</text>
 <rect x="410.0" y="255.0" width="270.0" height="128.0" rx="3" fill="#FFFFFF" stroke="#0F2E57" stroke-width="1.8"/>
 <rect x="410.0" y="255.0" width="270.0" height="34.0" rx="3" fill="#E6EEF5" stroke="#0F2E57" stroke-width="1.8"/>
 <text x="545.0" y="278.0" font-size="15" text-anchor="middle" font-weight="700" fill="#0F2E57">Резерв</text>

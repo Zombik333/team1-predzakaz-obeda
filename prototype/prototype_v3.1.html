@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Прототип предзаказа</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2E57; --ink:#1E2A38; --muted:#3F6E96; --light:#A8C3DC; --pale:#E6EEF5;
+  --sand:#D9C7A5; --sandp:#F3ECDD; --paper:#F1EEE4; --card:#FFFFFF; --grey:#6B7785;
+  --err:#8E4C4C; --errp:#F4E9E7; --ok:#3D6B57; --okp:#E5EFEA; --line:#D8DEE6;
+  --page:#E9ECF0; --text:#1E2A38;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --page:#141B24; --text:#E6EBF1; }
+}
+:root[data-theme="dark"]{ --page:#141B24; --text:#E6EBF1; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,'DejaVu Sans',Arial,sans-serif;background:var(--page);color:var(--text);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px 40px;display:flex;gap:32px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.side{max-width:360px;flex:1 1 280px}
+.side h1{font-size:22px;line-height:1.25;margin-bottom:8px}
+.side p{font-size:14px;line-height:1.5;opacity:.85;margin-bottom:12px}
+.side ol{font-size:14px;line-height:1.55;padding-left:20px;opacity:.9}
+.side .nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0}
+.side .nav button{font:inherit;font-size:13px;padding:6px 10px;border-radius:8px;border:1px solid var(--light);background:transparent;color:inherit;cursor:pointer}
+.side .nav button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.phone{width:360px;height:740px;border-radius:28px;background:var(--paper);overflow:hidden;position:relative;box-shadow:0 0 0 10px #1B2330,0 18px 40px rgba(0,0,0,.25);flex:0 0 auto;color:var(--ink)}
+.shot .phone{box-shadow:none;border-radius:0}
+.shot .side{display:none}
+.shot .wrap{padding:0;display:block}
+.shot body,.shot{background:var(--paper)}
+.screen{position:absolute;inset:0;display:none;flex-direction:column}
+.screen.on{display:flex}
+.status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 18px;font-size:12px;font-weight:600;color:#fff;background:var(--navy)}
+.bar{background:var(--navy);color:#fff;padding:10px 18px 16px}
+.bar .t{font-size:20px;font-weight:700}
+.bar .s{font-size:13px;color:var(--light);margin-top:2px}
+.back{font-size:13px;color:var(--light);cursor:pointer;margin-bottom:6px;display:inline-block}
+.body{flex:1;overflow:auto;padding:14px 14px 0}
+.foot{padding:12px 14px 16px;background:var(--paper);border-top:1px solid var(--line)}
+.item{background:var(--card);border-radius:14px;padding:12px 12px;display:flex;gap:12px;align-items:center;margin-bottom:10px;border:1px solid var(--line)}
+.ph{width:52px;height:52px;border-radius:12px;background:var(--sandp);display:flex;align-items:center;justify-content:center;font-size:12px;color:#8a7a5c;font-weight:600;flex:0 0 52px}
+.item .n{font-weight:600;font-size:15px}
+.item .m{font-size:12.5px;color:var(--grey);margin-top:2px}
+.item .p{font-weight:700;font-size:14px;margin-top:4px}
+.add{margin-left:auto;width:44px;height:44px;border-radius:12px;border:0;background:var(--pale);color:var(--navy);font-size:22px;font-weight:700;cursor:pointer}
+.add.in{background:var(--navy);color:#fff;font-size:15px}
+.stock{font-size:12px;color:var(--muted);font-weight:600}
+.btn{width:100%;height:50px;border:0;border-radius:14px;background:var(--navy);color:#fff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px}
+.btn.sec{background:transparent;color:var(--navy);border:1.5px solid var(--light);margin-top:10px}
+.btn.dis{background:#B8C2CE;cursor:not-allowed}
+.cartbar{display:flex;justify-content:space-between;align-items:center;padding:0 16px}
+.qty{display:flex;align-items:center;gap:6px;margin-left:auto}
+.qty button{width:44px;height:44px;border-radius:12px;border:1px solid var(--light);background:#fff;font-size:20px;color:var(--navy);cursor:pointer}
+.qty span{min-width:22px;text-align:center;font-weight:700}
+.hint{font-size:12.5px;color:var(--muted);margin:2px 0 10px 4px}
+.sum{display:flex;justify-content:space-between;font-size:15px;padding:10px 4px;border-top:1px solid var(--line);margin-top:6px}
+.sum b{font-size:18px}
+.win{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.win .n{font-weight:600;font-size:15px}
+.win .m{font-size:12.5px;color:var(--grey);margin-top:2px}
+.win .r{font-size:12.5px;font-weight:600;color:var(--ok);text-align:right}
+.win.sel{border-color:var(--navy);box-shadow:0 0 0 2px var(--navy) inset}
+.win.off{opacity:.55;cursor:not-allowed}
+.win.off .r{color:var(--grey)}
+.note{background:var(--pale);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.45;color:var(--ink);margin-bottom:12px}
+.timer{background:var(--sandp);border:1px solid var(--sand);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.timer b{font-variant-numeric:tabular-nums;font-size:15px}
+.pay{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;align-items:center;gap:12px;cursor:pointer;font-weight:600}
+.pay .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--light);flex:0 0 20px}
+.pay.sel{border-color:var(--navy)}
+.pay.sel .dot{border:6px solid var(--navy)}
+.pay .lg{margin-left:auto;font-size:12px;color:var(--grey);font-weight:500}
+.errbox{margin:26px 4px 14px;text-align:center}
+.erric{width:68px;height:68px;border-radius:50%;background:var(--errp);color:var(--err);font-size:36px;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
+.errbox h2{font-size:21px;color:var(--err);margin-bottom:8px}
+.errbox p{font-size:14px;line-height:1.5;color:var(--ink)}
+.facts{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:12px 14px;font-size:13.5px;line-height:1.6}
+.facts div{display:flex;gap:8px}
+.facts .k{color:var(--ok);font-weight:700}
+.steps{display:flex;justify-content:space-between;margin:4px 2px 16px;position:relative}
+.steps:before{content:'';position:absolute;left:14px;right:14px;top:11px;height:2px;background:var(--line)}
+.st{position:relative;text-align:center;font-size:11.5px;color:var(--grey);width:70px}
+.st i{display:block;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--line);margin:0 auto 4px}
+.st.done i{background:var(--navy);border-color:var(--navy)}
+.st.done{color:var(--navy);font-weight:600}
+.code{background:var(--card);border-radius:16px;border:1px solid var(--line);text-align:center;padding:16px 10px 14px;margin-bottom:12px}
+.code .l{font-size:13px;color:var(--grey)}
+.code .c{font-size:64px;font-weight:700;letter-spacing:10px;color:var(--navy);line-height:1.1;margin:4px 0}
+.code .w{font-size:13.5px;line-height:1.45}
+.row{display:flex;justify-content:space-between;font-size:13.5px;padding:6px 2px}
+.link{color:var(--muted);font-weight:600;font-size:13.5px;cursor:pointer}
+.staff .bar{background:#22344D}
+.sumtab{background:var(--card);border-radius:14px;border:1px solid var(--line);padding:10px 12px;font-size:13px;margin-bottom:12px}
+.sumtab .h{font-weight:700;margin-bottom:6px;font-size:13.5px}
+.sumtab .g{display:grid;grid-template-columns:1fr auto;gap:2px 10px}
+.inp{display:flex;gap:8px;margin-bottom:10px}
+.inp div{flex:1;height:58px;border-radius:12px;background:#fff;border:1.5px solid var(--navy);display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:700;color:var(--navy)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.keys button{height:44px;border-radius:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:18px;font-weight:600;color:var(--ink)}
+.found{background:var(--okp);border:1px solid #BCD3C7;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-bottom:10px}
+.found b{font-size:14.5px}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--muted);background:var(--pale);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.add:disabled,.qty button:disabled{opacity:.4;cursor:not-allowed}
+.msg{border-radius:12px;padding:10px 12px;font-size:13px;margin:8px 0;background:var(--errp);color:var(--err);font-weight:600}
+.msg.ok{background:var(--okp);color:var(--ok)}
+.receipt{background:var(--card);border:1px dashed var(--grey);border-radius:12px;padding:10px 12px;font-size:12.5px;margin:8px 0;line-height:1.5}
+.inp div.empty{color:transparent}
+.ver{font-size:12px;color:var(--grey);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="side">
+    <h1>Прототип: предзаказ обеда</h1>
+    <p>Кликабельный прототип основного сценария. Семь экранов связаны переходами. Экран Э-5 показывает отказ оплаты.</p><p class="ver">Версия 3.1 (кросс-тестирование, 28.11.2026): исправлены BUG-01, BUG-05 и BUG-07 из баг-репортов команды-партнёра. Версия 3 (этап 4): исправлены дефекты BUG-001…BUG-008 первого прогона тест-кейсов и две проблемы повторной проверки на пяти участниках.</p>
+    <ol>
+      <li>Добавьте плов и чай, откройте корзину.</li>
+      <li>Выберите большую перемену.</li>
+      <li>Оплатите через Click: платёж будет отклонён (Э-5).</li>
+      <li>Выберите Payme и оплатите ещё раз.</li>
+      <li>Посмотрите код и нажмите «Я у точки выдачи».</li>
+      <li>В панели сотрудника введите код 4821, нажмите OK и выдайте заказ.</li>
+    </ol>
+    <div class="nav" id="nav"></div>
+  </div>
+
+  <div class="phone" id="phone">
+    <!-- Э-1 Меню дня -->
+    <section class="screen" id="s1" data-name="Э-1 Меню">
+      <div class="status"><span>11:02</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Меню на сегодня</div><div class="s">Столовая, цокольный этаж · вторник</div></div>
+      <div class="body"><div id="menu"></div>
+        <div class="note">Меню опубликовано в 07:40. Заказ на большую перемену принимаем до 11:35.</div>
+      </div>
+      <div class="foot"><button class="btn" data-go="s2" id="cartbtn"></button></div>
+    </section>
+
+    <!-- Э-2 Корзина -->
+    <section class="screen" id="s2" data-name="Э-2 Корзина">
+      <div class="status"><span>11:03</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><span class="back" data-go="s1">← Меню</span><div class="t">Корзина</div><div class="s">Не больше 5 штук одной позиции</div></div>
+      <div class="body"><div id="cart"></div>
+        <div class="sum"><span>Итого</span><b id="total"></b></div>
+        <div class="note">Корзина хранится в телефоне. Блюда откладываются за вами, когда вы переходите к оплате.</div>
+      </div>
+      <div class="foot"><button class="btn" data-go="s3">Выбрать, когда забрать</button></div>
+    </section>
+
+    <!-- Э-3 Окно получения -->
+    <section class="screen" id="s3" data-name="Э-3 Окно">
+      <div class="status"><span>11:03</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><span class="back" data-go="s2">← Корзина</span><div class="t">Когда забрать?</div><div class="s">Выберите перемену сегодня</div></div>
+      <div class="body">
+        <div class="win off" data-w="Малая перемена, 10:20–10:30"><div><div class="n">Малая перемена</div><div class="m">10:20–10:30</div></div><div class="r">Приём закрыт</div></div>
+        <div class="win sel" data-w="Большая перемена, 11:50–12:50"><div><div class="n">Большая перемена</div><div class="m">11:50–12:50</div></div><div class="r">Свободно<br>12 из 40</div></div>
+        <div class="win off" data-w="Малая перемена, 13:20–13:30"><div><div class="n">Малая перемена</div><div class="m">13:20–13:30</div></div><div class="r">Окно заполнено</div></div>
+        <div class="win" data-w="Малая перемена, 14:50–15:00"><div><div class="n">Малая перемена</div><div class="m">14:50–15:00</div></div><div class="r">Свободно<br>31 из 40</div></div>
+        <div class="note">Приём заказов на перемену закрывается за 15 минут до её начала. Заберите заказ у точки онлайн-заказов на цокольном этаже.</div>
+      </div>
+      <div class="foot"><button class="btn" data-go="s4" id="topay"></button></div>
+    </section>
+
+    <!-- Э-4 Оплата -->
+    <section class="screen" id="s4" data-name="Э-4 Оплата">
+      <div class="status"><span>11:04</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><span class="back" data-go="s3">← Когда забрать</span><div class="t">Оплата</div><div class="s" id="paysub"></div></div>
+      <div class="body">
+        <div class="timer"><span>Блюда отложены за вами</span><b id="t1">10:00</b></div>
+        <div class="pay" data-pay="payme"><span class="dot"></span>Payme<span class="lg">карта Uzcard, Humo</span></div>
+        <div class="pay sel" data-pay="click"><span class="dot"></span>Click<span class="lg">карта Uzcard, Humo</span></div>
+        <div class="pay" data-pay="uzum"><span class="dot"></span>Uzum<span class="lg">карта Uzcard, Humo</span></div>
+        <div class="note">Данные карты вы вводите на странице платёжного сервиса. Наш сервис их не видит и не хранит.</div>
+        <div class="sum"><span>К оплате</span><b id="paysum"></b></div><div id="expired"></div>
+      </div>
+      <div class="foot"><button class="btn" id="paybtn"></button></div>
+    </section>
+
+    <!-- Э-5 Ошибка оплаты -->
+    <section class="screen" id="s5" data-name="Э-5 Ошибка оплаты">
+      <div class="status"><span>11:05</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Оплата</div><div class="s" id="errsub"></div></div>
+      <div class="body">
+        <div class="errbox"><div class="erric">!</div><h2>Оплата не прошла</h2><p>Click отклонил платёж: на карте недостаточно средств.</p></div>
+        <div class="facts">
+          <div><span class="k">✓</span><span>Деньги не списаны.</span></div>
+          <div><span class="k">✓</span><span>Корзина сохранена.</span></div>
+          <div><span class="k">✓</span><span>Блюда отложены за вами ещё <b id="t2"></b>.</span></div>
+        </div>
+        <div class="note">Если за 10 минут оплата не пройдёт, блюда вернутся в меню. Корзина останется в телефоне.</div>
+      </div>
+      <div class="foot"><button class="btn" data-go="s4" data-select="payme">Оплатить другим сервисом</button><button class="btn sec" data-go="s2">Вернуться в корзину</button></div>
+    </section>
+
+    <!-- Э-6 Заказ принят -->
+    <section class="screen" id="s6" data-name="Э-6 Заказ">
+      <div class="status"><span>11:06</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Заказ № 1043</div><div class="s" id="paidsub"></div></div>
+      <div class="body">
+        <div class="steps" id="steps"><div class="st done"><i></i>Принят</div><div class="st"><i></i>Готовится</div><div class="st"><i></i>Готов</div><div class="st"><i></i>Выдан</div></div>
+        <div class="code"><div class="l">Код получения</div><div class="c">4821</div><div class="w"><b id="ordwin">Большая перемена, 11:50–12:50</b><br>Точка онлайн-заказов, цокольный этаж</div></div>
+        <div id="ordrows"></div>
+        <div class="row"><span class="link" id="checklink">Электронный чек</span><span class="link" id="cancellink">Отменить заказ</span></div>
+        <div id="ordmsg"></div>
+        <div class="note" style="margin-top:8px">Когда заказ будет готов, придёт сообщение в Telegram.</div>
+      </div>
+      <div class="foot"><button class="btn" id="here">Я у точки выдачи</button></div>
+    </section>
+
+    <!-- Э-7 Панель столовой -->
+    <section class="screen staff" id="s7" data-name="Э-7 Панель">
+      <div class="status"><span>11:58</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Панель · выдача</div><div class="s">Большая перемена 11:50 · 28 заказов, выдано 9</div></div>
+      <div class="body">
+        <div class="sumtab"><div class="h">Собрать на окно</div><div class="g"><span>Плов</span><b>14</b><span>Лагман</span><b>9</b><span>Самса с мясом</span><b>11</b><span>Чай зелёный</span><b>17</b></div></div>
+        <div class="inp" id="inp"><div></div><div></div><div></div><div></div></div>
+        <div id="found"></div>
+        <div class="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>⌫</button><button>0</button><button>OK</button></div>
+      </div>
+      <div class="foot"><button class="btn dis" id="issue">Выдать заказ</button></div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+  var MENU = [
+    {id:'plov', n:'Плов', w:'250 г', p:24000, s:18},
+    {id:'lagman', n:'Лагман', w:'300 г', p:22000, s:7},
+    {id:'samsa', n:'Самса с мясом', w:'120 г', p:8000, s:25},
+    {id:'salat', n:'Салат «Свежий»', w:'150 г', p:10000, s:12},
+    {id:'kompot', n:'Компот', w:'250 мл', p:4000, s:3},
+    {id:'chay', n:'Чай зелёный', w:'300 мл', p:3000, s:40},
+    {id:'manty', n:'Манты', w:'200 г', p:20000, s:0}
+  ];
+  var MAXQ = 5, RES = 600;
+  var cart = {plov:1, chay:1}, win = 'Большая перемена, 11:50–12:50', pay = 'click';
+  var left = RES, timer = null, order = null, code = '';
+  function $(id){ return document.getElementById(id); }
+  function money(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' сум'; }
+  function item(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id===id) return MENU[i]; }
+  function lim(it){ return Math.min(MAXQ, it.s); }
+  function total(){ var t=0; for (var k in cart) t += cart[k]*item(k).p; return t; }
+  function count(){ return Object.keys(cart).length; }
+  function names(){ return Object.keys(cart).map(function(k){ return item(k).n.toLowerCase(); }).join(', '); }
+  function short(){ var m = win.split(', '); return m[0].toLowerCase() + ' ' + m[1].split('–')[0]; }
+  function render(){
+    $('menu').innerHTML = MENU.filter(function(it){ return it.s > 0; }).map(function(it){
+      var q = cart[it.id];
+      return '<div class="item" data-id="'+it.id+'"><div class="ph">'+it.n.split(' ')[0]+'</div><div><div class="n">'+it.n+'</div><div class="m">'+it.w+' · <span class="stock">осталось '+it.s+'</span></div><div class="p">'+money(it.p)+'</div></div><button class="add'+(q?' in':'')+'" data-add="'+it.id+'">'+(q? q+' ✓' : '+')+'</button></div>';
+    }).join('');
+    $('cart').innerHTML = Object.keys(cart).map(function(k){
+      var it = item(k), q = cart[k], full = q >= lim(it);
+      return '<div class="item" data-id="'+k+'"><div class="ph">'+it.n.split(' ')[0]+'</div><div><div class="n">'+it.n+'</div><div class="p">'+money(it.p)+'</div></div><div class="qty"><button data-dec="'+k+'"'+(q<=1?' disabled':'')+'>−</button><span>'+q+'</span><button data-inc="'+k+'"'+(full?' disabled':'')+'>+</button></div></div>'
+        + '<div class="hint"><span class="link" data-del="'+k+'" style="float:right">Удалить</span>' + (q >= it.s ? '<b>Осталось '+it.s+' шт.</b>' : (q >= MAXQ ? 'Не больше 5 штук одной позиции' : 'Осталось '+it.s+' шт.')) + '</div>';
+    }).join('') || '<div class="note">Корзина пуста. Добавьте блюда в меню.</div>';
+    var n = count(), t = total();
+    $('cartbtn').innerHTML = '<span>Корзина · '+n+' '+(n===1?'позиция':(n>=2&&n<=4?'позиции':'позиций'))+'</span><span>'+money(t)+' →</span>';
+    $('total').textContent = money(t);
+    $('topay').textContent = 'К оплате · ' + money(t);
+    $('paysum').textContent = money(t);
+    $('paybtn').textContent = 'Оплатить ' + money(t);
+    $('paysub').textContent = $('errsub').textContent = names().replace(/^./, function(c){return c.toUpperCase();}) + ' · ' + short();
+    Array.prototype.forEach.call(document.querySelectorAll('.win'), function(w){ w.classList.toggle('sel', w.getAttribute('data-w') === win); });
+  }
+  function tick(){
+    var s = (left<0?0:left), t = ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);
+    $('t1').textContent = $('t2').textContent = t;
+    if (left <= 0){ clearInterval(timer); timer = null;
+      $('expired').innerHTML = '<div class="msg">Время резерва истекло. Блюда больше не отложены за вами. Корзина сохранена: вернитесь в корзину, чтобы оформить заказ заново.</div>';
+      $('paybtn').classList.add('dis'); }
+  }
+  function startRes(){ if (timer || order) return; left = RES; $('expired').innerHTML=''; $('paybtn').classList.remove('dis'); tick(); timer = setInterval(function(){ left--; tick(); }, 1000); }
+  function stopRes(){ if (timer) clearInterval(timer); timer = null; }
+  var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
+  var nav = $('nav');
+  function show(id){
+    if (id === 's4') startRes();
+        screens.forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    Array.prototype.forEach.call(nav.children, function(b){ b.classList.toggle('on', b.getAttribute('data-id') === id); });
+    try { history.replaceState(null, '', '#' + id); } catch(e) {}
+  }
+  screens.forEach(function(s){ var b = document.createElement('button'); b.textContent = s.getAttribute('data-name'); b.setAttribute('data-id', s.id); b.onclick = function(){ show(s.id); }; nav.appendChild(b); });
+  function selectPay(p){ pay = p; Array.prototype.forEach.call(document.querySelectorAll('.pay'), function(e){ e.classList.toggle('sel', e.getAttribute('data-pay') === p); }); }
+  function makeOrder(){
+    stopRes();
+    order = {no:1043, code:'4821', win:win, rows:Object.keys(cart).map(function(k){ return [item(k).n, cart[k], cart[k]*item(k).p]; }), sum:total(), pay:pay, status:'Принят', paid:'11:06', here:null, issued:null};
+    for (var k in cart) item(k).s -= cart[k];
+    cart = {}; render();
+    var P = {payme:'Payme', click:'Click', uzum:'Uzum'};
+    $('paidsub').textContent = 'Оплачено через ' + P[order.pay] + ' · ' + money(order.sum);
+    $('ordwin').textContent = order.win;
+    $('ordrows').innerHTML = order.rows.map(function(r){ return '<div class="row"><span>'+r[0]+' × '+r[1]+'</span><span>'+money(r[2])+'</span></div>'; }).join('');
+    $('ordmsg').innerHTML = ''; setStatus('Принят');
+  }
+  function setStatus(st){
+    order.status = st;
+    var all = ['Принят','Готовится','Готов','Выдан'], i = all.indexOf(st);
+    $('steps').innerHTML = st === 'Отменён' ? '<div class="st done"><i></i>Отменён</div>' : all.map(function(x,j){ return '<div class="st'+(j<=i?' done':'')+'"><i></i>'+x+'</div>'; }).join('');
+    $('cancellink').style.display = (st === 'Принят') ? '' : 'none';
+    $('here').classList.toggle('dis', st === 'Отменён' || st === 'Выдан');
+  }
+  function renderInp(){ var d = $('inp').children; for (var i=0;i<4;i++){ d[i].textContent = code[i] || '·'; d[i].className = code[i] ? '' : 'empty'; } }
+  function find(){
+    var f = $('found'), b = $('issue');
+    b.classList.add('dis');
+    if (code.length < 4){ f.innerHTML = '<div class="msg">Введите 4 цифры кода</div>'; return; }
+    if (!order || code !== order.code){ f.innerHTML = '<div class="msg">Заказ не найден</div>'; return; }
+    if (order.status === 'Отменён'){ f.innerHTML = '<div class="msg">Заказ № '+order.no+' отменён студентом. Деньги возвращены на карту. Не выдавайте заказ.</div>'; return; }
+    if (order.status === 'Выдан'){ f.innerHTML = '<div class="msg">Заказ № '+order.no+' уже выдан в '+order.issued+'. Код повторно не принимается.</div>'; return; }
+    f.innerHTML = '<div class="found"><b>№ '+order.no+' · '+order.status+'</b>'+(order.here?'<span class="tag">У точки '+order.here+'</span>':'')+'<br>'+order.rows.map(function(r){return r[0]+' × '+r[1];}).join(', ')+'</div>';
+    b.classList.remove('dis');
+  }
+  document.addEventListener('click', function(e){
+    var t;
+    if ((t = e.target.closest('[data-add]'))){ var id = t.getAttribute('data-add'); if (!cart[id]) cart[id] = 1; render(); return; }
+    if ((t = e.target.closest('[data-inc]'))){ var k = t.getAttribute('data-inc'); if (cart[k] < lim(item(k))) cart[k]++; render(); return; }
+    if ((t = e.target.closest('[data-del]'))){ delete cart[t.getAttribute('data-del')]; render(); return; }
+    if ((t = e.target.closest('[data-dec]'))){ var k2 = t.getAttribute('data-dec'); if (cart[k2] > 1) cart[k2]--; render(); return; }
+    if ((t = e.target.closest('.win'))){ if (!t.classList.contains('off')) { win = t.getAttribute('data-w'); render(); } return; }
+    if ((t = e.target.closest('[data-go]'))){ if (t.getAttribute('data-go')==='s3' && !count()) return; if (t.getAttribute('data-select')) selectPay(t.getAttribute('data-select')); show(t.getAttribute('data-go')); return; }
+    if ((t = e.target.closest('.pay'))){ selectPay(t.getAttribute('data-pay')); return; }
+    if (e.target.closest('#paybtn')){ if (left <= 0 || !count()) return; if (pay === 'click') show('s5'); else { makeOrder(); show('s6'); } return; }
+    if (e.target.closest('#checklink')){ if (!order) return; var P = {payme:'Payme', click:'Click', uzum:'Uzum'};
+      $('ordmsg').innerHTML = '<div class="receipt"><b>Электронный чек</b><br>Заказ № '+order.no+' · 27.11.2026, '+order.paid+'<br>'+order.rows.map(function(r){return r[0]+' × '+r[1]+' — '+money(r[2]);}).join('<br>')+'<br><b>Итого: '+money(order.sum)+'</b> · оплачено через '+P[order.pay]+'</div>'; return; }
+    if (e.target.closest('#cancellink')){ if (!order || order.status !== 'Принят') return;
+      $('ordmsg').innerHTML = '<div class="receipt">Отменить заказ № '+order.no+'? Деньги вернутся на карту.<br><span class="link" id="cancelyes">Да, отменить</span> · <span class="link" id="cancelno">Нет</span></div>'; return; }
+    if (e.target.closest('#cancelno')){ $('ordmsg').innerHTML = ''; return; }
+    if (e.target.closest('#cancelyes')){ if (!order || order.status !== 'Принят') return;
+      order.rows.forEach(function(r){ MENU.forEach(function(it){ if (it.n === r[0]) it.s += r[1]; }); }); render();
+      setStatus('Отменён'); $('ordmsg').innerHTML = '<div class="msg ok">Заказ отменён. Возврат '+money(order.sum)+' на карту начнётся в течение 5 минут.</div>'; return; }
+    if (e.target.closest('#here')){ if (!order || order.status === 'Отменён' || order.status === 'Выдан') return; if (!order.here){ order.here = '11:57'; }
+      $('ordmsg').innerHTML = '<div class="msg ok">Отметка «Я на месте» записана в '+order.here+'. Назовите код сотруднику.</div>'; code=''; renderInp(); $('found').innerHTML=''; $('issue').classList.add('dis'); show('s7'); return; }
+    if ((t = e.target.closest('.keys button'))){ var v = t.textContent;
+      if (v === '⌫') code = code.slice(0, -1); else if (v === 'OK') { find(); return; } else if (code.length < 4) code += v;
+      renderInp(); $('found').innerHTML = ''; $('issue').classList.add('dis'); return; }
+    if (e.target.closest('#issue')){ if ($('issue').classList.contains('dis')) return; order.issued = '11:58'; setStatus('Выдан');
+      $('found').innerHTML = '<div class="msg ok">Заказ № '+order.no+' выдан в '+order.issued+'.</div>'; $('issue').classList.add('dis'); code=''; renderInp(); return; }
+  });
+  render(); renderInp(); selectPay('click');
+  var start = location.hash ? location.hash.slice(1) : 's1';
+  if (/[?&]shot=1/.test(location.search)) document.documentElement.classList.add('shot');
+  show(document.getElementById(start) ? start : 's1');
+  window.addEventListener('hashchange', function(){ var h = location.hash.slice(1); if (document.getElementById(h)) show(h); });
+})();
+</script>
+</body>
+</html>
