@@ -25,7 +25,6 @@
 - **Проектная работа, главы 1–3 (промежуточный контроль, PDF):** [docs/Team1_PK_Proektnaya_rabota_short_v1.pdf](docs/Team1_PK_Proektnaya_rabota_short_v1.pdf) — сокращённая версия для сдачи, 40 страниц.
 - **Полная версия проектной работы (основа, 104 страницы):** [docs/Team1_PK_Proektnaya_rabota_v1.pdf](docs/Team1_PK_Proektnaya_rabota_v1.pdf)
 - Презентация промежуточного контроля (PDF, 22 слайда): [docs/Team1_PK_Prezentaciya.pdf](docs/Team1_PK_Prezentaciya.pdf)
-- Текст спикеров к презентации (PDF): [docs/Tekst_spikerov_PK_prezentaciya.pdf](docs/Tekst_spikerov_PK_prezentaciya.pdf)
 - Новая смета от 04.11.2026 (PDF): [docs/smeta/Team1_Smeta_pereschet_v1.pdf](docs/smeta/Team1_Smeta_pereschet_v1.pdf), расчёт: [docs/smeta/smeta.md](docs/smeta/smeta.md)
 - Глава 2 «Требования» (PDF): [docs/Team1_E2_Trebovaniya_v1.pdf](docs/Team1_E2_Trebovaniya_v1.pdf)
 - Глава 3 «Проектирование» (PDF): [docs/Team1_E3_Proektirovanie_v1.pdf](docs/Team1_E3_Proektirovanie_v1.pdf)
@@ -41,7 +40,7 @@
 
 | Папка | Что внутри |
 |---|---|
-| `/docs` | Документы: проектная работа (главы 1–5), презентация, текст спикеров, смета (`docs/smeta`) |
+| `/docs` | Документы: проектная работа (главы 1–5), презентации, смета (`docs/smeta`) |
 | `/models` | Матрица влияния, карта пути, BPMN, UML, схема БД (SQL, DBML), архитектура |
 | `/prototype` | Ссылка на Figma, экраны PNG, кликабельный прототип HTML, инструкция по сборке в Figma |
 | `/tests` | Тест-кейсы, баг-репорты, коллекция Postman и снимок прогона, скрипты прогона прототипа (этапы 4 и 5) |
