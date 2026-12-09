@@ -6,7 +6,7 @@ CREATE TABLE staff (
   id serial PRIMARY KEY,
   name varchar(60) NOT NULL,
   phone varchar(13) NOT NULL UNIQUE,
-  role varchar(12) NOT NULL CHECK (role IN ('сотрудник', 'администратор')),
+  role varchar(16) NOT NULL CHECK (role IN ('сотрудник', 'администратор')),
   password_hash varchar(100) NOT NULL,
   is_active boolean DEFAULT true NOT NULL
 );
@@ -41,7 +41,6 @@ CREATE TABLE menu_items (
 CREATE TABLE students (
   id bigserial PRIMARY KEY,
   phone varchar(13) NOT NULL UNIQUE,
-  name varchar(60) NOT NULL,
   telegram_chat_id bigint,
   created_at timestamptz DEFAULT now() NOT NULL
 );

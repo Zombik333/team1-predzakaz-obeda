@@ -104,50 +104,116 @@ body{font-family:Inter,'DejaVu Sans',Arial,sans-serif;background:var(--page);col
 .found{background:var(--okp);border:1px solid #BCD3C7;border-radius:14px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-bottom:10px}
 .found b{font-size:14.5px}
 .tag{display:inline-block;font-size:11px;font-weight:700;color:var(--muted);background:var(--pale);border-radius:6px;padding:2px 6px;margin-left:6px;vertical-align:middle}
+.add:disabled,.qty button:disabled{opacity:.4;cursor:not-allowed}
+.msg{border-radius:12px;padding:10px 12px;font-size:13px;margin:8px 0;background:var(--errp);color:var(--err);font-weight:600}
+.msg.ok{background:var(--okp);color:var(--ok)}
+.receipt{background:var(--card);border:1px dashed var(--grey);border-radius:12px;padding:10px 12px;font-size:12.5px;margin:8px 0;line-height:1.5}
+.inp div.empty{color:transparent}
+.ver{font-size:12px;color:var(--grey);margin-top:10px}
+/* v4: вход, панель заказов, администратор */
+.fld{margin-bottom:12px}
+.fld label{display:block;font-size:13px;color:var(--grey);margin-bottom:4px}
+.fld input{width:100%;height:50px;border-radius:12px;border:1.5px solid var(--light);background:#fff;font:inherit;font-size:18px;padding:0 14px;color:var(--ink)}
+.fld input:focus{outline:none;border-color:var(--navy)}
+.fld input.bad{border-color:var(--err)}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.45;margin:6px 0 12px;cursor:pointer}
+.chk input{width:22px;height:22px;flex:0 0 22px;margin-top:1px;accent-color:var(--navy)}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tabs span{flex:1;text-align:center;font-size:13px;font-weight:600;padding:7px 0;border-radius:10px;background:rgba(255,255,255,.12);color:var(--light);cursor:pointer}
+.tabs span.on{background:#fff;color:#22344D}
+.grp{display:flex;justify-content:space-between;align-items:center;margin:4px 2px 8px}
+.grp b{font-size:14.5px}
+.grp .gbtn{font:inherit;font-size:12.5px;font-weight:600;border:1.5px solid var(--light);background:#fff;color:var(--navy);border-radius:10px;padding:7px 10px;cursor:pointer}
+.ord{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13px}
+.ord .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ord .top b{font-size:14.5px}
+.ord .sts{font-size:11.5px;font-weight:700;border-radius:6px;padding:3px 7px;background:var(--pale);color:var(--muted)}
+.ord .sts.s2{background:var(--sandp);color:#7a6436}
+.ord .sts.s3{background:var(--okp);color:var(--ok)}
+.ord .sts.s4{background:#E7EAEE;color:var(--grey)}
+.ord .sts.s0{background:var(--errp);color:var(--err)}
+.ord .cmp{color:var(--grey);margin:4px 0 8px}
+.ord .act{display:flex;gap:8px;align-items:center}
+.ord .nbtn{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:10px;background:var(--navy);color:#fff;padding:8px 12px;cursor:pointer}
+.ord .hist{font-size:12px;color:var(--grey);margin-top:6px;line-height:1.5;border-top:1px dashed var(--line);padding-top:6px}
+.adm .bar{background:#2B3F5C}
+.mrow{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;display:flex;align-items:center;gap:10px;font-size:13px}
+.mrow .n{font-weight:600;font-size:14px}
+.mrow .m{color:var(--grey);font-size:12.5px;margin-top:2px}
+.mrow.offsale{opacity:.6}
+.mrow .ed{margin-left:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.mini{font:inherit;font-size:12px;font-weight:600;border:1.5px solid var(--light);background:#fff;color:var(--navy);border-radius:9px;padding:5px 8px;cursor:pointer;white-space:nowrap}
+.lim{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:13.5px}
+.lim .qty button{width:36px;height:36px}
+.rep{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}
+.rep .g{display:grid;grid-template-columns:1fr auto;gap:3px 10px}
+.demo{border-top:1px solid var(--light);margin-top:12px;padding-top:10px;font-size:13px}
+.demo b{display:block;margin-bottom:6px}
+.demo button{font:inherit;font-size:12.5px;padding:5px 9px;border-radius:8px;border:1px dashed var(--muted);background:transparent;color:inherit;cursor:pointer;margin:0 6px 6px 0}
+.pol{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;margin-bottom:10px}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="side">
     <h1>Прототип: предзаказ обеда</h1>
-    <p>Кликабельный прототип основного сценария. Семь экранов связаны переходами. Экран Э-5 показывает отказ оплаты.</p>
+    <p>Кликабельный прототип. Студент: вход по SMS, заказ, оплата, получение. Сотрудник столовой: заказы по окнам, смена статуса, выдача по коду. Администратор: меню, лимиты окон, отчёт. Экран Э-5 показывает отказ оплаты.</p><p class="ver">Версия 4 (этап 5, 07.12.2026): добавлены вход по SMS с согласием на обработку данных (Э-0, Э-0а), вход сотрудника (Э-8), заказы по окнам со сменой статуса (Э-9), экраны администратора (Э-10…Э-12). Закрыт технический долг TD-01…TD-03. Код из SMS в прототипе — 2580; сотрудник — kassa1, администратор — admin, пароль любой.</p><p class="ver">Версия 3.1 (кросс-тестирование, 28.11.2026): исправлены BUG-01, BUG-05 и BUG-07 из баг-репортов команды-партнёра. Версия 3 (этап 4): исправлены дефекты BUG-001…BUG-008 первого прогона тест-кейсов и две проблемы повторной проверки на пяти участниках.</p>
     <ol>
       <li>Добавьте плов и чай, откройте корзину.</li>
       <li>Выберите большую перемену.</li>
       <li>Оплатите через Click: платёж будет отклонён (Э-5).</li>
       <li>Выберите Payme и оплатите ещё раз.</li>
       <li>Посмотрите код и нажмите «Я у точки выдачи».</li>
-      <li>Откройте панель сотрудника и выдайте заказ.</li>
+      <li>В панели сотрудника введите код 4821, нажмите OK и выдайте заказ.</li>
     </ol>
     <div class="nav" id="nav"></div>
+    <div class="demo"><b>Имитация времени (только для проверки):</b><button id="dm5">Прошло 5 мин 01 с после SMS</button><button id="dm29">Открыть приложение через 29 дней</button><button id="dm31">Открыть приложение через 31 день</button></div>
   </div>
 
   <div class="phone" id="phone">
+    <!-- Э-0 Вход: номер телефона -->
+    <section class="screen" id="s0" data-name="Э-0 Вход">
+      <div class="status"><span>10:58</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Вход</div><div class="s">Предзаказ обеда · столовая университета</div></div>
+      <div class="body">
+        <div class="note">Войдите по номеру телефона. Мы пришлём код в SMS. Пароль не нужен.</div>
+        <div class="fld"><label for="phonein">Номер телефона</label><input id="phonein" type="tel" inputmode="tel" value="+998 " autocomplete="off"></div>
+        <div id="phonemsg"></div>
+        <label class="chk"><input type="checkbox" id="consent"><span>Я согласен на обработку моих персональных данных: номера телефона и истории заказов.</span></label><div class="row"><span class="link" id="pollink">Что мы храним и зачем</span></div>
+        <div id="poltext"></div>
+      </div>
+      <div class="foot"><button class="btn dis" id="getcode">Получить код</button><button class="btn sec" data-go="s8">Вход для сотрудников столовой</button></div>
+    </section>
+
+    <!-- Э-0а Код из SMS -->
+    <section class="screen" id="s0a" data-name="Э-0а Код из SMS">
+      <div class="status"><span>10:59</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><span class="back" data-go="s0">← Номер телефона</span><div class="t">Код из SMS</div><div class="s" id="smssub"></div></div>
+      <div class="body">
+        <div class="fld"><label for="smsin">Код из 4 цифр</label><input id="smsin" type="text" inputmode="numeric" maxlength="4" autocomplete="one-time-code"></div>
+        <div class="hint" id="smstime">Код действует 5 минут</div>
+        <div id="smsmsg"></div>
+        <div class="row"><span class="link" id="resend">Отправить код ещё раз</span></div>
+      </div>
+      <div class="foot"><button class="btn" id="login">Войти</button></div>
+    </section>
+
     <!-- Э-1 Меню дня -->
     <section class="screen" id="s1" data-name="Э-1 Меню">
       <div class="status"><span>11:02</span><span>4G ▮▮▮</span></div>
       <div class="bar"><div class="t">Меню на сегодня</div><div class="s">Столовая, цокольный этаж · вторник</div></div>
-      <div class="body">
-        <div class="item"><div class="ph">Плов</div><div><div class="n">Плов</div><div class="m">250 г · <span class="stock">осталось 18</span></div><div class="p">24 000 сум</div></div><button class="add in" data-add="plov">1 ✓</button></div>
-        <div class="item"><div class="ph">Лагман</div><div><div class="n">Лагман</div><div class="m">300 г · <span class="stock">осталось 7</span></div><div class="p">22 000 сум</div></div><button class="add">+</button></div>
-        <div class="item"><div class="ph">Самса</div><div><div class="n">Самса с мясом</div><div class="m">120 г · <span class="stock">осталось 25</span></div><div class="p">8 000 сум</div></div><button class="add">+</button></div>
-        <div class="item"><div class="ph">Салат</div><div><div class="n">Салат «Свежий»</div><div class="m">150 г · <span class="stock">осталось 12</span></div><div class="p">10 000 сум</div></div><button class="add">+</button></div>
-        <div class="item"><div class="ph">Чай</div><div><div class="n">Чай зелёный</div><div class="m">300 мл · <span class="stock">осталось 40</span></div><div class="p">3 000 сум</div></div><button class="add in">1 ✓</button></div>
+      <div class="body"><div id="welcome"></div><div id="menu"></div>
         <div class="note">Меню опубликовано в 07:40. Заказ на большую перемену принимаем до 11:35.</div>
       </div>
-      <div class="foot"><button class="btn" data-go="s2"><span>Корзина · 2 позиции</span><span>27 000 сум →</span></button></div>
+      <div class="foot"><button class="btn" data-go="s2" id="cartbtn"></button></div>
     </section>
 
     <!-- Э-2 Корзина -->
     <section class="screen" id="s2" data-name="Э-2 Корзина">
       <div class="status"><span>11:03</span><span>4G ▮▮▮</span></div>
       <div class="bar"><span class="back" data-go="s1">← Меню</span><div class="t">Корзина</div><div class="s">Не больше 5 штук одной позиции</div></div>
-      <div class="body">
-        <div class="item"><div class="ph">Плов</div><div><div class="n">Плов</div><div class="p">24 000 сум</div></div><div class="qty"><button>−</button><span>1</span><button>+</button></div></div>
-        <div class="hint">Осталось 18 шт.</div>
-        <div class="item"><div class="ph">Чай</div><div><div class="n">Чай зелёный</div><div class="p">3 000 сум</div></div><div class="qty"><button>−</button><span>1</span><button>+</button></div></div>
-        <div class="hint">Осталось 40 шт.</div>
-        <div class="sum"><span>Итого</span><b>27 000 сум</b></div>
+      <div class="body"><div id="cart"></div>
+        <div class="sum"><span>Итого</span><b id="total"></b></div>
         <div class="note">Корзина хранится в телефоне. Блюда откладываются за вами, когда вы переходите к оплате.</div>
       </div>
       <div class="foot"><button class="btn" data-go="s3">Выбрать, когда забрать</button></div>
@@ -158,40 +224,40 @@ body{font-family:Inter,'DejaVu Sans',Arial,sans-serif;background:var(--page);col
       <div class="status"><span>11:03</span><span>4G ▮▮▮</span></div>
       <div class="bar"><span class="back" data-go="s2">← Корзина</span><div class="t">Когда забрать?</div><div class="s">Выберите перемену сегодня</div></div>
       <div class="body">
-        <div class="win off"><div><div class="n">Малая перемена</div><div class="m">10:20–10:30</div></div><div class="r">Приём закрыт</div></div>
-        <div class="win sel"><div><div class="n">Большая перемена</div><div class="m">11:50–12:50</div></div><div class="r">Свободно<br>12 из 40</div></div>
-        <div class="win off"><div><div class="n">Малая перемена</div><div class="m">13:20–13:30</div></div><div class="r">Окно заполнено</div></div>
-        <div class="win"><div><div class="n">Малая перемена</div><div class="m">14:50–15:00</div></div><div class="r">Свободно<br>31 из 40</div></div>
+        <div class="win off" data-w="Малая перемена, 10:20–10:30"><div><div class="n">Малая перемена</div><div class="m">10:20–10:30</div></div><div class="r">Приём закрыт</div></div>
+        <div class="win sel" data-w="Большая перемена, 11:50–12:50"><div><div class="n">Большая перемена</div><div class="m">11:50–12:50</div></div><div class="r">Свободно<br>12 из 40</div></div>
+        <div class="win off" data-w="Малая перемена, 13:20–13:30"><div><div class="n">Малая перемена</div><div class="m">13:20–13:30</div></div><div class="r">Окно заполнено</div></div>
+        <div class="win" data-w="Малая перемена, 14:50–15:00"><div><div class="n">Малая перемена</div><div class="m">14:50–15:00</div></div><div class="r">Свободно<br>31 из 40</div></div>
         <div class="note">Приём заказов на перемену закрывается за 15 минут до её начала. Заберите заказ у точки онлайн-заказов на цокольном этаже.</div>
       </div>
-      <div class="foot"><button class="btn" data-go="s4">К оплате · 27 000 сум</button></div>
+      <div class="foot"><button class="btn" data-go="s4" id="topay"></button></div>
     </section>
 
     <!-- Э-4 Оплата -->
     <section class="screen" id="s4" data-name="Э-4 Оплата">
       <div class="status"><span>11:04</span><span>4G ▮▮▮</span></div>
-      <div class="bar"><span class="back" data-go="s3">← Когда забрать</span><div class="t">Оплата</div><div class="s">Плов, чай · большая перемена 11:50</div></div>
+      <div class="bar"><span class="back" data-go="s3">← Когда забрать</span><div class="t">Оплата</div><div class="s" id="paysub"></div></div>
       <div class="body">
-        <div class="timer"><span>Блюда отложены за вами</span><b id="t1">09:52</b></div>
+        <div class="timer"><span>Блюда отложены за вами</span><b id="t1">10:00</b></div>
         <div class="pay" data-pay="payme"><span class="dot"></span>Payme<span class="lg">карта Uzcard, Humo</span></div>
         <div class="pay sel" data-pay="click"><span class="dot"></span>Click<span class="lg">карта Uzcard, Humo</span></div>
         <div class="pay" data-pay="uzum"><span class="dot"></span>Uzum<span class="lg">карта Uzcard, Humo</span></div>
         <div class="note">Данные карты вы вводите на странице платёжного сервиса. Наш сервис их не видит и не хранит.</div>
-        <div class="sum"><span>К оплате</span><b>27 000 сум</b></div>
+        <div class="sum"><span>К оплате</span><b id="paysum"></b></div><div id="expired"></div>
       </div>
-      <div class="foot"><button class="btn" id="paybtn">Оплатить 27 000 сум</button></div>
+      <div class="foot"><button class="btn" id="paybtn"></button></div>
     </section>
 
     <!-- Э-5 Ошибка оплаты -->
     <section class="screen" id="s5" data-name="Э-5 Ошибка оплаты">
       <div class="status"><span>11:05</span><span>4G ▮▮▮</span></div>
-      <div class="bar"><div class="t">Оплата</div><div class="s">Плов, чай · большая перемена 11:50</div></div>
+      <div class="bar"><div class="t">Оплата</div><div class="s" id="errsub"></div></div>
       <div class="body">
         <div class="errbox"><div class="erric">!</div><h2>Оплата не прошла</h2><p>Click отклонил платёж: на карте недостаточно средств.</p></div>
         <div class="facts">
           <div><span class="k">✓</span><span>Деньги не списаны.</span></div>
           <div><span class="k">✓</span><span>Корзина сохранена.</span></div>
-          <div><span class="k">✓</span><span>Блюда отложены за вами ещё <b id="t2">08:40</b>.</span></div>
+          <div><span class="k">✓</span><span>Блюда отложены за вами ещё <b id="t2"></b>.</span></div>
         </div>
         <div class="note">Если за 10 минут оплата не пройдёт, блюда вернутся в меню. Корзина останется в телефоне.</div>
       </div>
@@ -201,60 +267,329 @@ body{font-family:Inter,'DejaVu Sans',Arial,sans-serif;background:var(--page);col
     <!-- Э-6 Заказ принят -->
     <section class="screen" id="s6" data-name="Э-6 Заказ">
       <div class="status"><span>11:06</span><span>4G ▮▮▮</span></div>
-      <div class="bar"><div class="t">Заказ № 1043</div><div class="s">Оплачено через Payme · 27 000 сум</div></div>
+      <div class="bar"><div class="t">Заказ № 1043</div><div class="s" id="paidsub"></div></div>
       <div class="body">
-        <div class="steps"><div class="st done"><i></i>Принят</div><div class="st"><i></i>Готовится</div><div class="st"><i></i>Готов</div><div class="st"><i></i>Выдан</div></div>
-        <div class="code"><div class="l">Код получения</div><div class="c">4821</div><div class="w"><b>Большая перемена, 11:50–12:50</b><br>Точка онлайн-заказов, цокольный этаж</div></div>
-        <div class="row"><span>Плов × 1</span><span>24 000 сум</span></div>
-        <div class="row"><span>Чай зелёный × 1</span><span>3 000 сум</span></div>
-        <div class="row"><span class="link">Электронный чек</span><span class="link">Отменить заказ</span></div>
+        <div class="steps" id="steps"><div class="st done"><i></i>Принят</div><div class="st"><i></i>Готовится</div><div class="st"><i></i>Готов</div><div class="st"><i></i>Выдан</div></div>
+        <div class="code"><div class="l">Код получения</div><div class="c">4821</div><div class="w"><b id="ordwin">Большая перемена, 11:50–12:50</b><br>Точка онлайн-заказов, цокольный этаж</div></div>
+        <div id="ordrows"></div>
+        <div class="row"><span class="link" id="checklink">Электронный чек</span><span class="link" id="cancellink">Отменить заказ</span></div>
+        <div id="ordmsg"></div>
         <div class="note" style="margin-top:8px">Когда заказ будет готов, придёт сообщение в Telegram.</div>
       </div>
-      <div class="foot"><button class="btn" data-go="s7">Я у точки выдачи</button></div>
+      <div class="foot"><button class="btn" id="here">Я у точки выдачи</button></div>
     </section>
 
     <!-- Э-7 Панель столовой -->
     <section class="screen staff" id="s7" data-name="Э-7 Панель">
       <div class="status"><span>11:58</span><span>4G ▮▮▮</span></div>
-      <div class="bar"><div class="t">Панель · выдача</div><div class="s">Большая перемена 11:50 · 28 заказов, выдано 9</div></div>
+      <div class="bar"><div class="t">Панель · выдача</div><div class="s">Большая перемена 11:50 · 28 заказов, выдано 9</div><div class="tabs"><span data-go="s9">Заказы</span><span class="on">Выдача</span></div></div>
       <div class="body">
         <div class="sumtab"><div class="h">Собрать на окно</div><div class="g"><span>Плов</span><b>14</b><span>Лагман</span><b>9</b><span>Самса с мясом</span><b>11</b><span>Чай зелёный</span><b>17</b></div></div>
-        <div class="inp"><div>4</div><div>8</div><div>2</div><div>1</div></div>
-        <div class="found"><b>№ 1043 · Готов</b><span class="tag">У точки 11:57</span><br>Плов × 1, Чай зелёный × 1</div>
+        <div class="inp" id="inp"><div></div><div></div><div></div><div></div></div>
+        <div id="found"></div>
         <div class="keys"><button>1</button><button>2</button><button>3</button><button>4</button><button>5</button><button>6</button><button>7</button><button>8</button><button>9</button><button>⌫</button><button>0</button><button>OK</button></div>
       </div>
-      <div class="foot"><button class="btn" data-go="s1">Выдать заказ</button></div>
+      <div class="foot"><button class="btn dis" id="issue">Выдать заказ</button></div>
+    </section>
+
+    <!-- Э-8 Вход сотрудника -->
+    <section class="screen staff" id="s8" data-name="Э-8 Вход сотрудника">
+      <div class="status"><span>07:35</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><span class="back" data-go="s0">← Вход для студентов</span><div class="t">Вход для сотрудников</div><div class="s">Панель столовой и кабинет администратора</div></div>
+      <div class="body">
+        <div class="fld"><label for="slogin">Логин</label><input id="slogin" type="text" autocomplete="off" value="kassa1"></div>
+        <div class="fld"><label for="spass">Пароль</label><input id="spass" type="password" value="12345678"></div>
+        <div id="staffmsg"></div>
+        <div class="note">Логин и пароль выдаёт администратор столовой. Вход действует 12 часов, потом панель попросит войти снова.</div>
+      </div>
+      <div class="foot"><button class="btn" id="stafflogin">Войти</button></div>
+    </section>
+
+    <!-- Э-9 Панель: заказы по окнам -->
+    <section class="screen staff" id="s9" data-name="Э-9 Панель · заказы">
+      <div class="status"><span>11:40</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Панель · заказы</div><div class="s" id="ordsub">Сегодня, вторник</div><div class="tabs"><span class="on">Заказы</span><span data-go="s7">Выдача</span></div></div>
+      <div class="body"><div id="orders"></div></div>
+    </section>
+
+    <!-- Э-10 Администратор: меню дня -->
+    <section class="screen adm" id="s10" data-name="Э-10 Админ · меню">
+      <div class="status"><span>07:40</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Меню на сегодня</div><div class="s" id="pubsub">Черновик · не опубликовано</div><div class="tabs"><span class="on">Меню</span><span data-go="s12">Окна и отчёт</span></div></div>
+      <div class="body"><div id="admmenu"></div><div id="admmsg"></div>
+        <button class="btn sec" id="additem">+ Добавить позицию</button><div style="height:12px"></div></div>
+      <div class="foot"><button class="btn" id="publish">Опубликовать меню</button></div>
+    </section>
+
+    <!-- Э-11 Администратор: позиция меню -->
+    <section class="screen adm" id="s11" data-name="Э-11 Админ · позиция">
+      <div class="status"><span>07:38</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><span class="back" data-go="s10">← Меню</span><div class="t" id="itemttl">Новая позиция</div><div class="s">Цена в сумах, остаток в порциях</div></div>
+      <div class="body">
+        <div class="fld"><label for="fname">Название</label><input id="fname" type="text"></div>
+        <div class="fld"><label for="fw">Вес или объём</label><input id="fw" type="text"></div>
+        <div class="fld"><label for="fprice">Цена, сум</label><input id="fprice" type="text" inputmode="numeric"></div>
+        <div class="fld"><label for="fstock">Остаток, порций</label><input id="fstock" type="text" inputmode="numeric"></div>
+        <div id="itemmsg"></div>
+      </div>
+      <div class="foot"><button class="btn" id="saveitem">Сохранить</button></div>
+    </section>
+
+    <!-- Э-12 Администратор: окна и отчёт -->
+    <section class="screen adm" id="s12" data-name="Э-12 Админ · окна и отчёт">
+      <div class="status"><span>16:10</span><span>4G ▮▮▮</span></div>
+      <div class="bar"><div class="t">Окна и отчёт</div><div class="s">Сегодня, вторник</div><div class="tabs"><span data-go="s10">Меню</span><span class="on">Окна и отчёт</span></div></div>
+      <div class="body">
+        <div class="hint" style="margin-left:2px"><b>Лимит заказов на окно</b></div>
+        <div id="limits"></div>
+        <div class="hint" style="margin:10px 0 6px 2px"><b>Отчёт продаж за день</b></div>
+        <div class="rep" id="report"></div>
+        <div id="repmsg"></div>
+        <button class="btn sec" id="xlsx">Скачать отчёт .xlsx</button><div style="height:12px"></div>
+      </div>
     </section>
   </div>
 </div>
 <script>
 (function(){
+  var MENU = [
+    {id:'plov', n:'Плов', w:'250 г', p:24000, s:18},
+    {id:'lagman', n:'Лагман', w:'300 г', p:22000, s:7},
+    {id:'samsa', n:'Самса с мясом', w:'120 г', p:8000, s:25},
+    {id:'salat', n:'Салат «Свежий»', w:'150 г', p:10000, s:12},
+    {id:'kompot', n:'Компот', w:'250 мл', p:4000, s:3},
+    {id:'chay', n:'Чай зелёный', w:'300 мл', p:3000, s:40},
+    {id:'manty', n:'Манты', w:'200 г', p:20000, s:0}
+  ];
+  var MAXQ = 5, RES = 600;
+  var cart = {plov:1, chay:1}, win = 'Большая перемена, 11:50–12:50', pay = 'click';
+  var left = RES, timer = null, order = null, code = '';
+  function $(id){ return document.getElementById(id); }
+  function money(x){ return String(x).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' сум'; }
+  function item(id){ for (var i=0;i<MENU.length;i++) if (MENU[i].id===id) return MENU[i]; }
+  function lim(it){ return Math.min(MAXQ, it.s); }
+  function total(){ var t=0; for (var k in cart) t += cart[k]*item(k).p; return t; }
+  function count(){ return Object.keys(cart).length; }
+  function names(){ return Object.keys(cart).map(function(k){ return item(k).n.toLowerCase(); }).join(', '); }
+  function short(){ var m = win.split(', '); return m[0].toLowerCase() + ' ' + m[1].split('–')[0]; }
+  function render(){
+    $('menu').innerHTML = MENU.filter(function(it){ return it.s > 0 && it.pub !== false; }).map(function(it){
+      var q = cart[it.id];
+      return '<div class="item" data-id="'+it.id+'"><div class="ph">'+it.n.split(' ')[0]+'</div><div><div class="n">'+it.n+'</div><div class="m">'+it.w+' · <span class="stock">осталось '+it.s+'</span></div><div class="p">'+money(it.p)+'</div></div><button class="add'+(q?' in':'')+'" data-add="'+it.id+'">'+(q? q+' ✓' : '+')+'</button></div>';
+    }).join('');
+    $('cart').innerHTML = Object.keys(cart).map(function(k){
+      var it = item(k), q = cart[k], full = q >= lim(it);
+      return '<div class="item" data-id="'+k+'"><div class="ph">'+it.n.split(' ')[0]+'</div><div><div class="n">'+it.n+'</div><div class="p">'+money(it.p)+'</div></div><div class="qty"><button data-dec="'+k+'"'+(q<=1?' disabled':'')+'>−</button><span>'+q+'</span><button data-inc="'+k+'"'+(full?' disabled':'')+'>+</button></div></div>'
+        + '<div class="hint"><span class="link" data-del="'+k+'" style="float:right">Удалить</span>' + (q >= it.s ? '<b>Осталось '+it.s+' шт.</b>' : (q >= MAXQ ? 'Не больше 5 штук одной позиции' : 'Осталось '+it.s+' шт.')) + '</div>';
+    }).join('') || '<div class="note">Корзина пуста. Добавьте блюда в меню.</div>';
+    var n = count(), t = total();
+    $('cartbtn').innerHTML = '<span>Корзина · '+n+' '+(n===1?'позиция':(n>=2&&n<=4?'позиции':'позиций'))+'</span><span>'+money(t)+' →</span>';
+    $('total').textContent = money(t);
+    $('topay').textContent = 'К оплате · ' + money(t);
+    $('paysum').textContent = money(t);
+    $('paybtn').textContent = 'Оплатить ' + money(t);
+    $('paysub').textContent = $('errsub').textContent = names().replace(/^./, function(c){return c.toUpperCase();}) + ' · ' + short();
+    Array.prototype.forEach.call(document.querySelectorAll('.win'), function(w){ w.classList.toggle('sel', w.getAttribute('data-w') === win); });
+  }
+  function tick(){
+    var s = (left<0?0:left), t = ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);
+    $('t1').textContent = $('t2').textContent = t;
+    if (left <= 0){ clearInterval(timer); timer = null;
+      $('expired').innerHTML = '<div class="msg">Время резерва истекло. Блюда больше не отложены за вами. Корзина сохранена: вернитесь в корзину, чтобы оформить заказ заново.</div>';
+      $('paybtn').classList.add('dis'); }
+  }
+  function startRes(){ if (timer || order) return; left = RES; $('expired').innerHTML=''; $('paybtn').classList.remove('dis'); tick(); timer = setInterval(function(){ left--; tick(); }, 1000); }
+  function stopRes(){ if (timer) clearInterval(timer); timer = null; }
   var screens = Array.prototype.slice.call(document.querySelectorAll('.screen'));
-  var nav = document.getElementById('nav');
-  var pay = 'click';
+  var nav = $('nav');
   function show(id){
-    screens.forEach(function(s){ s.classList.toggle('on', s.id === id); });
+    if (id === 's4') startRes();
+        screens.forEach(function(s){ s.classList.toggle('on', s.id === id); });
     Array.prototype.forEach.call(nav.children, function(b){ b.classList.toggle('on', b.getAttribute('data-id') === id); });
     try { history.replaceState(null, '', '#' + id); } catch(e) {}
   }
-  screens.forEach(function(s){
-    var b = document.createElement('button');
-    b.textContent = s.getAttribute('data-name');
-    b.setAttribute('data-id', s.id);
-    b.onclick = function(){ show(s.id); };
-    nav.appendChild(b);
-  });
-  function selectPay(p){
-    pay = p;
-    Array.prototype.forEach.call(document.querySelectorAll('.pay'), function(e){ e.classList.toggle('sel', e.getAttribute('data-pay') === p); });
+  screens.forEach(function(s){ var b = document.createElement('button'); b.textContent = s.getAttribute('data-name'); b.setAttribute('data-id', s.id); b.onclick = function(){ show(s.id); }; nav.appendChild(b); });
+  function selectPay(p){ pay = p; Array.prototype.forEach.call(document.querySelectorAll('.pay'), function(e){ e.classList.toggle('sel', e.getAttribute('data-pay') === p); }); }
+  function makeOrder(){
+    stopRes();
+    order = {no:1043, code:'4821', win:win, rows:Object.keys(cart).map(function(k){ return [item(k).n, cart[k], cart[k]*item(k).p]; }), sum:total(), pay:pay, status:'Принят', paid:'11:06', here:null, issued:null, hist:[['Принят','11:06']]};
+    for (var k in cart) item(k).s -= cart[k];
+    cart = {}; render();
+    var P = {payme:'Payme', click:'Click', uzum:'Uzum'};
+    $('paidsub').textContent = 'Оплачено через ' + P[order.pay] + ' · ' + money(order.sum);
+    $('ordwin').textContent = order.win;
+    $('ordrows').innerHTML = order.rows.map(function(r){ return '<div class="row"><span>'+r[0]+' × '+r[1]+'</span><span>'+money(r[2])+'</span></div>'; }).join('');
+    $('ordmsg').innerHTML = ''; setStatus('Принят'); renderOrders();
+  }
+  function setStatus(st){
+    order.status = st;
+    var all = ['Принят','Готовится','Готов','Выдан'], i = all.indexOf(st);
+    $('steps').innerHTML = st === 'Отменён' ? '<div class="st done"><i></i>Отменён</div>' : all.map(function(x,j){ return '<div class="st'+(j<=i?' done':'')+'"><i></i>'+x+'</div>'; }).join('');
+    $('cancellink').style.display = (st === 'Принят') ? '' : 'none';
+    $('here').classList.toggle('dis', st === 'Отменён' || st === 'Выдан');
+  }
+  function renderInp(){ var d = $('inp').children; for (var i=0;i<4;i++){ d[i].textContent = code[i] || '·'; d[i].className = code[i] ? '' : 'empty'; } }
+  var fo = null;
+  function find(){
+    var f = $('found'), b = $('issue');
+    b.classList.add('dis'); fo = null;
+    if (code.length < 4){ f.innerHTML = '<div class="msg">Введите 4 цифры кода</div>'; return; }
+    var o = (order && code === order.code) ? order : null;
+    if (!o) DEMO.forEach(function(d){ if (d.code === code) o = d; });
+    if (!o){ f.innerHTML = '<div class="msg">Заказ не найден</div>'; return; }
+    if (o.status === 'Отменён'){ f.innerHTML = '<div class="msg">Заказ № '+o.no+' отменён студентом. Деньги возвращены на карту. Не выдавайте заказ.</div>'; return; }
+    if (o.status === 'Выдан'){ f.innerHTML = '<div class="msg">Заказ № '+o.no+' уже выдан в '+o.issued+'. Код повторно не принимается.</div>'; return; }
+    f.innerHTML = '<div class="found"><b>№ '+o.no+' · '+o.status+'</b>'+(o.here?'<span class="tag">У точки '+o.here+'</span>':'')+'<br>'+o.rows.map(function(r){return r[0]+' × '+r[1];}).join(', ')+'</div>';
+    fo = o; b.classList.remove('dis');
   }
   document.addEventListener('click', function(e){
-    var t = e.target.closest('[data-go]');
-    if (t){ if (t.getAttribute('data-select')) selectPay(t.getAttribute('data-select')); show(t.getAttribute('data-go')); return; }
-    var p = e.target.closest('.pay');
-    if (p){ selectPay(p.getAttribute('data-pay')); return; }
-    if (e.target.closest('#paybtn')){ show(pay === 'click' ? 's5' : 's6'); }
+    var t;
+    if ((t = e.target.closest('[data-add]'))){ var id = t.getAttribute('data-add'); if (!cart[id]) cart[id] = 1; render(); return; }
+    if ((t = e.target.closest('[data-inc]'))){ var k = t.getAttribute('data-inc'); if (cart[k] < lim(item(k))) cart[k]++; render(); return; }
+    if ((t = e.target.closest('[data-del]'))){ delete cart[t.getAttribute('data-del')]; render(); return; }
+    if ((t = e.target.closest('[data-dec]'))){ var k2 = t.getAttribute('data-dec'); if (cart[k2] > 1) cart[k2]--; render(); return; }
+    if ((t = e.target.closest('.win'))){ if (!t.classList.contains('off')) { win = t.getAttribute('data-w'); render(); } return; }
+    if ((t = e.target.closest('[data-go]'))){ if (t.getAttribute('data-go')==='s3' && !count()) return; if (t.getAttribute('data-select')) selectPay(t.getAttribute('data-select')); show(t.getAttribute('data-go')); return; }
+    if ((t = e.target.closest('.pay'))){ selectPay(t.getAttribute('data-pay')); return; }
+    if (e.target.closest('#paybtn')){ if (left <= 0 || !count()) return; if (pay === 'click') show('s5'); else { makeOrder(); show('s6'); } return; }
+    if (e.target.closest('#checklink')){ if (!order) return; var P = {payme:'Payme', click:'Click', uzum:'Uzum'};
+      $('ordmsg').innerHTML = '<div class="receipt"><b>Электронный чек</b><br>Заказ № '+order.no+' · 27.11.2026, '+order.paid+'<br>'+order.rows.map(function(r){return r[0]+' × '+r[1]+' — '+money(r[2]);}).join('<br>')+'<br><b>Итого: '+money(order.sum)+'</b> · оплачено через '+P[order.pay]+'</div>'; return; }
+    if (e.target.closest('#cancellink')){ if (!order || order.status !== 'Принят') return;
+      $('ordmsg').innerHTML = '<div class="receipt">Отменить заказ № '+order.no+'? Деньги вернутся на карту.<br><span class="link" id="cancelyes">Да, отменить</span> · <span class="link" id="cancelno">Нет</span></div>'; return; }
+    if (e.target.closest('#cancelno')){ $('ordmsg').innerHTML = ''; return; }
+    if (e.target.closest('#cancelyes')){ if (!order || order.status !== 'Принят') return;
+      order.rows.forEach(function(r){ MENU.forEach(function(it){ if (it.n === r[0]) it.s += r[1]; }); }); render();
+      setStatus('Отменён'); stamp(order, 'Отменён', '11:08'); renderOrders(); $('ordmsg').innerHTML = '<div class="msg ok">Заказ отменён. Возврат '+money(order.sum)+' на карту начнётся в течение 5 минут.</div>'; return; }
+    if (e.target.closest('#here')){ if (!order || order.status === 'Отменён' || order.status === 'Выдан') return; if (!order.here){ order.here = '11:57'; }
+      $('ordmsg').innerHTML = '<div class="msg ok">Отметка «Я на месте» записана в '+order.here+'. Назовите код сотруднику.</div>'; code=''; renderInp(); $('found').innerHTML=''; $('issue').classList.add('dis'); show('s7'); return; }
+    if ((t = e.target.closest('.keys button'))){ var v = t.textContent;
+      if (v === '⌫') code = code.slice(0, -1); else if (v === 'OK') { find(); return; } else if (code.length < 4) code += v;
+      renderInp(); $('found').innerHTML = ''; $('issue').classList.add('dis'); return; }
+    if (e.target.closest('#issue')){ if ($('issue').classList.contains('dis') || !fo) return; fo.issued = '11:58'; stamp(fo, 'Выдан', '11:58'); if (fo === order) setStatus('Выдан'); else fo.status = 'Выдан';
+      $('found').innerHTML = '<div class="msg ok">Заказ № '+fo.no+' выдан в '+fo.issued+'.</div>'; $('issue').classList.add('dis'); code=''; renderInp(); fo = null; renderOrders(); return; }
+    if (v4click(e)) return;
   });
+  // ---------- v4: демо-заказы панели, вход, администратор ----------
+  var WINS = [['Большая перемена, 11:50–12:50', 40, 28], ['Малая перемена, 14:50–15:00', 40, 9]];
+  var DEMO = [
+    {no:1039, code:'3907', win:WINS[0][0], rows:[['Лагман',1],['Чай зелёный',1]], status:'Принят', hist:[['Принят','10:41']]},
+    {no:1040, code:'5164', win:WINS[0][0], rows:[['Самса с мясом',2]], status:'Готовится', hist:[['Принят','10:44'],['Готовится','11:30']]},
+    {no:1041, code:'2290', win:WINS[0][0], rows:[['Плов',2]], status:'Готовится', hist:[['Принят','10:52'],['Готовится','11:31']]},
+    {no:1042, code:'7718', win:WINS[0][0], rows:[['Салат «Свежий»',1],['Компот',1]], status:'Готов', hist:[['Принят','10:55'],['Готовится','11:31'],['Готов','11:38']]},
+    {no:1050, code:'6035', win:WINS[1][0], rows:[['Плов',1]], status:'Принят', hist:[['Принят','11:20']]},
+    {no:1051, code:'8142', win:WINS[1][0], rows:[['Лагман',1],['Самса с мясом',1]], status:'Принят', hist:[['Принят','11:24']]}
+  ];
+  var NEXT = {'Принят':'Готовится', 'Готовится':'Готов'};
+  var clock = 41, openHist = {};
+  function now(){ var m = clock++; return '11:' + ('0' + m).slice(-2); }
+  function stamp(o, st, t){ o.hist = o.hist || []; o.hist.push([st, t]); }
+  function all(){ return (order ? [order] : []).concat(DEMO); }
+  function setAny(o, st){ var t = now(); stamp(o, st, t); if (o === order) { setStatus(st); if (st === 'Готов') $('ordmsg').innerHTML = '<div class="msg ok">Заказ готов. Сообщение отправлено в Telegram в '+t+'.</div>'; } else o.status = st; }
+  function renderOrders(){
+    var html = '';
+    WINS.forEach(function(w, gi){
+      var list = all().filter(function(o){ return o.win === w[0] && o.status !== 'Отменён'; });
+      if (!list.length) return;
+      var nPrep = list.filter(function(o){ return o.status === 'Готовится'; }).length;
+      var nm = w[0].split(', ');
+      html += '<div class="grp"><b>'+nm[0]+' '+nm[1].split('–')[0]+' · '+list.length+'</b>'+(nPrep ? '<button class="gbtn" data-allready="'+gi+'">Все готовы ('+nPrep+')</button>' : '')+'</div>';
+      html += list.map(function(o){
+        var cls = {'Принят':'s1','Готовится':'s2','Готов':'s3','Выдан':'s4'}[o.status] || '';
+        var nx = NEXT[o.status];
+        return '<div class="ord" data-no="'+o.no+'"><div class="top"><b>№ '+o.no+' · код '+o.code+'</b><span class="sts '+cls+'">'+o.status+'</span></div>'
+          + '<div class="cmp">'+o.rows.map(function(r){ return r[0]+' × '+r[1]; }).join(', ')+'</div>'
+          + '<div class="act">'+(nx ? '<button class="nbtn" data-next="'+o.no+'">'+nx+' ▸</button>' : '<span class="hint" style="margin:0">'+(o.status === 'Готов' ? 'Ждёт выдачи по коду' : 'Выдан в '+o.issued)+'</span>')+'<span class="link" style="margin-left:auto" data-hist="'+o.no+'">История</span></div>'
+          + (openHist[o.no] ? '<div class="hist">'+o.hist.map(function(h){ return h[0]+' — '+h[1]; }).join('<br>')+'</div>' : '')
+          + '</div>';
+      }).join('');
+    });
+    $('orders').innerHTML = html;
+    var big = all().filter(function(o){ return o.win === WINS[0][0] && o.status !== 'Отменён'; }).length;
+    $('ordsub').textContent = 'Сегодня, вторник · ' + all().filter(function(o){ return o.status !== 'Отменён'; }).length + ' заказов';
+  }
+  function byNo(n){ var r = null; all().forEach(function(o){ if (String(o.no) === String(n)) r = o; }); return r; }
+
+  // вход студента
+  var consent = false, sent = false, expired = false, tries = 0, blocked = false, logged = false;
+  function digits(){ return $('phonein').value.replace(/\D/g, ''); }
+  function phoneOk(){ var d = digits(); return d.length === 12 && d.indexOf('998') === 0; }
+  function fmt(d){ return '+998 ' + d.slice(3,5) + ' ' + d.slice(5,8) + ' ' + d.slice(8,10) + ' ' + d.slice(10,12); }
+  function loginState(){ $('getcode').classList.toggle('dis', !(consent && phoneOk())); }
+  $('phonein').addEventListener('input', function(){ $('phonemsg').innerHTML = ''; $('phonein').classList.remove('bad'); loginState(); });
+  $('consent').addEventListener('change', function(){ consent = this.checked; loginState(); });
+  $('smsin').addEventListener('input', function(){ this.value = this.value.replace(/\D/g, '').slice(0, 4); });
+
+  // администратор
+  var editing = null, dirty = false;
+  MENU.forEach(function(it){ it.pub = true; it.on = true; });
+  function renderAdm(){
+    $('admmenu').innerHTML = MENU.map(function(it, i){
+      var vis = it.on && it.s > 0;
+      return '<div class="mrow'+(it.on ? '' : ' offsale')+'"><div><div class="n">'+it.n+'</div><div class="m">'+it.w+' · '+money(it.dp || it.p)+' · остаток '+(it.ds != null ? it.ds : it.s)+'</div><div class="m">'+(it.on ? (it.s > 0 ? 'В продаже' : 'Остаток 0 — студенты не видят') : 'Снято с продажи')+'</div></div>'
+        + '<div class="ed"><button class="mini" data-edit="'+i+'">Изменить</button><button class="mini" data-onoff="'+i+'">'+(it.on ? 'Снять' : 'Вернуть')+'</button></div></div>';
+    }).join('');
+    $('pubsub').textContent = dirty ? 'Есть изменения · не опубликовано' : ($('pubsub').getAttribute('data-pub') || 'Опубликовано вчера в 07:45');
+  }
+  function renderLim(){
+    $('limits').innerHTML = WINS.map(function(w, i){ return '<div class="lim"><div><b>'+w[0].split(', ')[0]+'</b><div class="m" style="color:var(--grey);font-size:12.5px">'+w[0].split(', ')[1]+' · заказано '+w[2]+'</div></div><div class="qty"><button data-limd="'+i+'">−</button><span>'+w[1]+'</span><button data-limu="'+i+'">+</button></div></div>'; }).join('');
+    WINS.forEach(function(w){ var el = document.querySelector('#s3 .win[data-w="'+w[0]+'"]'); if (!el) return; var free = w[1] - w[2];
+      el.classList.toggle('off', free <= 0); el.querySelector('.r').innerHTML = free > 0 ? 'Свободно<br>'+free+' из '+w[1] : 'Окно заполнено'; });
+  }
+  $('report').innerHTML = '<div class="g"><span>Оплачено заказов</span><b>47</b><span>Выручка</span><b>1 236 000 сум</b><span>Payme / Click / Uzum</span><b>21 / 15 / 11</b><span>Отменено, возврат</span><b>2 · 46 000 сум</b><span>Выдано</span><b>44</b><span>Среднее время выдачи</span><b>1 мин 40 с</b><span>Расхождений с выпиской</span><b>0</b></div>';
+
+  function v4click(e){
+    var t;
+    if (e.target.closest('#pollink')){ $('poltext').innerHTML = $('poltext').innerHTML ? '' : '<div class="pol"><b>Что мы храним и зачем</b><br>Номер телефона — для входа и связи по заказу.<br>Историю заказов — для чека, возврата и отчёта столовой.<br>Telegram ID — только если вы подключили уведомления.<br><b>Не храним:</b> данные карты, имя, дату рождения.<br>Данные хранятся на сервере в Ташкенте. Удалить данные: напишите в поддержку @predzakaz_help.</div>'; return true; }
+    if (e.target.closest('#getcode')){
+      if (!phoneOk()){ $('phonein').classList.add('bad'); $('phonemsg').innerHTML = '<div class="msg">Введите номер в формате +998 90 123 45 67</div>'; return true; }
+      if (!consent){ $('phonemsg').innerHTML = '<div class="msg">Отметьте согласие на обработку данных</div>'; return true; }
+      $('phonein').value = fmt(digits()); sent = true; expired = false; tries = 0; blocked = false; $('smsin').value = ''; $('smsmsg').innerHTML = ''; $('login').classList.remove('dis');
+      $('smssub').textContent = 'Код отправлен на ' + $('phonein').value; $('smstime').textContent = 'Код действует 5 минут'; show('s0a'); return true; }
+    if (e.target.closest('#resend')){ expired = false; tries = 0; blocked = false; $('login').classList.remove('dis'); $('smsin').value = ''; $('smstime').textContent = 'Новый код отправлен. Код действует 5 минут'; $('smsmsg').innerHTML = ''; return true; }
+    if (e.target.closest('#login')){
+      if (blocked){ $('smsmsg').innerHTML = '<div class="msg">Вход заблокирован на 15 минут. Попробуйте снова в 11:14.</div>'; return true; }
+      var c = $('smsin').value;
+      if (expired){ $('smsmsg').innerHTML = '<div class="msg">Код устарел: прошло больше 5 минут. Нажмите «Отправить код ещё раз».</div>'; return true; }
+      if (c === '2580'){ logged = true; $('welcome').innerHTML = '<div class="msg ok">Вы вошли. Вход сохранён на этом телефоне на 30 дней.</div>'; show('s1'); return true; }
+      tries++;
+      if (tries >= 5){ blocked = true; $('login').classList.add('dis'); $('smsmsg').innerHTML = '<div class="msg">Неверный код 5 раз. Вход заблокирован на 15 минут, до 11:14.</div>'; }
+      else $('smsmsg').innerHTML = '<div class="msg">Неверный код. Осталось попыток: '+(5 - tries)+'.</div>';
+      return true; }
+    if (e.target.closest('#dm5')){ if (sent){ expired = true; $('smstime').textContent = 'Код отправлен 5 мин 01 с назад'; show('s0a'); } return true; }
+    if (e.target.closest('#dm29')){ if (logged){ $('welcome').innerHTML = '<div class="msg ok">С возвращением. Вход действует ещё 1 день.</div>'; show('s1'); } else show('s0'); return true; }
+    if (e.target.closest('#dm31')){ logged = false; $('welcome').innerHTML = ''; $('phonemsg').innerHTML = '<div class="msg">Срок входа (30 дней) истёк. Войдите снова.</div>'; show('s0'); return true; }
+    // сотрудник
+    if (e.target.closest('#stafflogin')){ var l = $('slogin').value.trim(), pw = $('spass').value;
+      if (!l || !pw){ $('staffmsg').innerHTML = '<div class="msg">Введите логин и пароль</div>'; return true; }
+      $('staffmsg').innerHTML = ''; if (l === 'admin'){ renderAdm(); renderLim(); show('s10'); } else { renderOrders(); show('s9'); } return true; }
+    if ((t = e.target.closest('[data-next]'))){ var o = byNo(t.getAttribute('data-next')); if (o && NEXT[o.status]) setAny(o, NEXT[o.status]); renderOrders(); return true; }
+    if ((t = e.target.closest('[data-allready]'))){ var w = WINS[+t.getAttribute('data-allready')][0];
+      all().forEach(function(o){ if (o.win === w && o.status === 'Готовится') setAny(o, 'Готов'); }); renderOrders(); return true; }
+    if ((t = e.target.closest('[data-hist]'))){ var n = t.getAttribute('data-hist'); openHist[n] = !openHist[n]; renderOrders(); return true; }
+    // администратор
+    if ((t = e.target.closest('[data-onoff]'))){ var it = MENU[+t.getAttribute('data-onoff')]; it.on = !it.on; dirty = true; $('admmsg').innerHTML = '<div class="msg ok">«'+it.n+'» '+(it.on ? 'вернётся в продажу' : 'снят с продажи')+' после публикации.</div>'; renderAdm(); return true; }
+    if ((t = e.target.closest('[data-edit]'))){ editing = +t.getAttribute('data-edit'); var m = MENU[editing];
+      $('itemttl').textContent = m.n; $('fname').value = m.n; $('fw').value = m.w; $('fprice').value = m.dp || m.p; $('fstock').value = m.ds != null ? m.ds : m.s; $('itemmsg').innerHTML = ''; $('fprice').classList.remove('bad'); show('s11'); return true; }
+    if (e.target.closest('#additem')){ editing = null; $('itemttl').textContent = 'Новая позиция'; ['fname','fw','fprice','fstock'].forEach(function(id){ $(id).value = ''; $(id).classList.remove('bad'); }); $('itemmsg').innerHTML = ''; show('s11'); return true; }
+    if (e.target.closest('#saveitem')){
+      var nm = $('fname').value.trim(), pr = $('fprice').value.replace(/\D/g, ''), sk = $('fstock').value.replace(/\D/g, '');
+      $('fprice').classList.remove('bad');
+      if (!nm){ $('itemmsg').innerHTML = '<div class="msg">Введите название позиции.</div>'; return true; }
+      if (!pr || +pr <= 0){ $('fprice').classList.add('bad'); $('itemmsg').innerHTML = '<div class="msg">Цена должна быть больше 0 сум. Позиция не сохранена.</div>'; return true; }
+      if (editing === null){ MENU.push({id:'n'+MENU.length, n:nm, w:$('fw').value.trim() || '—', p:+pr, s:+(sk || 0), pub:false, on:true}); }
+      else { var mm = MENU[editing]; mm.n = nm; mm.w = $('fw').value.trim(); mm.dp = +pr; mm.ds = +(sk || 0); }
+      dirty = true; $('admmsg').innerHTML = '<div class="msg ok">Позиция «'+nm+'» сохранена. Нажмите «Опубликовать меню», чтобы студенты её увидели.</div>'; renderAdm(); show('s10'); return true; }
+    if (e.target.closest('#publish')){
+      MENU.forEach(function(it){ if (it.dp){ it.p = it.dp; delete it.dp; } if (it.ds != null){ it.s = it.ds; delete it.ds; } it.pub = it.on; });
+      dirty = false; $('pubsub').setAttribute('data-pub', 'Опубликовано сегодня в 07:40'); render(); renderAdm();
+      var vis = MENU.filter(function(it){ return it.pub && it.s > 0; }).length;
+      $('admmsg').innerHTML = '<div class="msg ok">Меню опубликовано в 07:40. Студенты видят '+vis+' позиций.</div>'; return true; }
+    if ((t = e.target.closest('[data-limu]'))){ var a = WINS[+t.getAttribute('data-limu')]; a[1] += 5; renderLim(); return true; }
+    if ((t = e.target.closest('[data-limd]'))){ var b2 = WINS[+t.getAttribute('data-limd')]; b2[1] = Math.max(b2[2], b2[1] - 5); renderLim(); return true; }
+    if (e.target.closest('#xlsx')){ $('repmsg').innerHTML = '<div class="msg ok">Файл report_2026-12-08.xlsx скачан (имитация в прототипе).</div>'; return true; }
+    return false;
+  }
+  render(); renderInp(); selectPay('click'); renderOrders(); renderAdm(); renderLim();
   var start = location.hash ? location.hash.slice(1) : 's1';
   if (/[?&]shot=1/.test(location.search)) document.documentElement.classList.add('shot');
   show(document.getElementById(start) ? start : 's1');
