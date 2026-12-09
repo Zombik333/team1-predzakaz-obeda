@@ -4,7 +4,7 @@ Table staff { // Сотрудники
   id serial [pk]
   name varchar(60) [not null, note: 'имя']
   phone varchar(13) [unique, note: 'телефон']
-  role varchar(12) [not null, note: 'сотрудник / администратор']
+  role varchar(16) [not null, note: 'сотрудник / администратор']
   password_hash varchar(100) [not null, note: 'хэш пароля']
   is_active boolean [not null, note: 'работает']
 }
@@ -37,7 +37,6 @@ Table dishes { // Блюда
 Table students { // Студенты
   id bigserial [pk]
   phone varchar(13) [unique, note: '+998…']
-  name varchar(60) [not null, note: 'имя']
   telegram_chat_id bigint [note: 'для уведомлений, может быть пусто']
   created_at timestamptz [not null, note: 'регистрация']
 }
