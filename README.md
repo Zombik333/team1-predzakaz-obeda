@@ -18,7 +18,7 @@
 
 ## Ссылки
 
-- **Проектная работа, главы 1–6 (этап 6 «Сопровождение», PDF):** [docs/Team1_E6_Soprovozhdenie_v1.1.pdf](docs/Team1_E6_Soprovozhdenie_v1.1.pdf) (версия 1.1; прежняя версия: [v1](docs/Team1_E6_Soprovozhdenie_v1.pdf)) — раздел 5.6 (приёмка и SLA) и глава 6: реестр запросов на изменение, план релизов, регламент поддержки, WBS и диаграмма Гантта, оценка PERT и бюджет, реестр рисков
+- **Проектная работа, главы 1–6 (этап 6 «Сопровождение», PDF):** [docs/Team1_E6_Soprovozhdenie_v1.2.pdf](docs/Team1_E6_Soprovozhdenie_v1.2.pdf) (версия 1.2; прежние версии: [v1.1](docs/Team1_E6_Soprovozhdenie_v1.1.pdf), [v1](docs/Team1_E6_Soprovozhdenie_v1.pdf)) — раздел 5.6 (приёмка и SLA) и глава 6: реестр запросов на изменение, план релизов, регламент поддержки, WBS и диаграмма Гантта, оценка PERT и бюджет, реестр рисков
 - Проектная работа, главы 1–5 (этап 5 «Внедрение», PDF): [docs/Team1_E5_Vnedrenie_v1.pdf](docs/Team1_E5_Vnedrenie_v1.pdf) — глава 5 и инструкции пользователей (приложение Е)
 - Пробная миграция справочников в PostgreSQL (этап 5): [migration/](migration/)
 - Проектная работа, главы 1–4 (этап 4 «Тестирование», PDF): [docs/Team1_E4_Testirovanie_v1.pdf](docs/Team1_E4_Testirovanie_v1.pdf)
