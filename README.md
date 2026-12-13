@@ -34,7 +34,8 @@
 - Кликабельный прототип и экраны: [prototype/](prototype/README.md)
 - Доска задач Trello: <ссылка>
 - Папка Google Drive: https://drive.google.com/drive/folders/1GGYt6Z5PvZKHjVVLYaZPQQOUNuQwBNzI (доступ даёт капитан команды)
-- Прототип Figma: https://www.figma.com/proto/rmpJx3sDMnKO9yX4EyJlqL/?node-id=1-2&starting-point-node-id=1%3A2&scaling=scale-down&content-scaling=fixed&page-id=0%3A1 (открывается без входа; исходный файл: https://www.figma.com/design/rmpJx3sDMnKO9yX4EyJlqL)
+- Прототип Figma, версия 4 (16 экранов: студент, сотрудник, администратор): https://www.figma.com/proto/rmpJx3sDMnKO9yX4EyJlqL/?node-id=9-3&starting-point-node-id=9%3A3&scaling=scale-down&content-scaling=fixed&page-id=9%3A2
+- Прототип Figma, версия 2 (этап 3): https://www.figma.com/proto/rmpJx3sDMnKO9yX4EyJlqL/?node-id=1-2&starting-point-node-id=1%3A2&scaling=scale-down&content-scaling=fixed&page-id=0%3A1 (открывается без входа; исходный файл: https://www.figma.com/design/rmpJx3sDMnKO9yX4EyJlqL)
 - Опрос Google Forms: <ссылка>
 
 ## Структура
