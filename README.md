@@ -18,8 +18,10 @@
 
 ## Ссылки
 
-- **Итоговый контроль, этапы 1–6 (PDF):** [docs/Team1_IK_v1.pdf](docs/Team1_IK_v1.pdf) — вся работа с разделами 6.6 (метрики продукта и окупаемость) и 6.7 (дорожная карта), прототипом Figma версии 4 и отчётом о вкладе участников (приложение Ж.5)
-- **Презентация итогового контроля (PDF, 31 слайд, без заметок):** [docs/Team1_IK_Prezentaciya.pdf](docs/Team1_IK_Prezentaciya.pdf) — все 16 экранов прототипа версии 4 на слайдах 11–16
+- **Итоговый контроль v2 по заданию (PDF, 140 стр.):** [docs/Team1_IK_v2.pdf](docs/Team1_IK_v2.pdf) — главы 1–6 и сводная часть 7 (сквозная трассируемость, окупаемость с −30 %, развитие в трёх горизонтах, выводы), спецификация 2.2 со статусами требований, приложения А–К. Копия с именем для сдачи: [docs/Team01_IK_Glavy1-6_v1.pdf](docs/Team01_IK_Glavy1-6_v1.pdf)
+- **Презентация итогового контроля v2 (PDF, 32 слайда, без заметок):** [docs/Team1_IK_Prezentaciya_v2.pdf](docs/Team1_IK_Prezentaciya_v2.pdf) — порядок спикеров по заданию, экраны прототипа версии 4 на слайдах 14–19
+- **Итоговый контроль v1 (PDF, прошлая версия):** [docs/Team1_IK_v1.pdf](docs/Team1_IK_v1.pdf) — вся работа с разделами 6.6 (метрики продукта и окупаемость) и 6.7 (дорожная карта), прототипом Figma версии 4 и отчётом о вкладе участников (приложение Ж.5)
+- **Презентация итогового контроля v1 (PDF, 31 слайд, без заметок):** [docs/Team1_IK_Prezentaciya.pdf](docs/Team1_IK_Prezentaciya.pdf) — все 16 экранов прототипа версии 4 на слайдах 11–16
 - Презентации этапов (PDF, без заметок): [этап 1](docs/Team1_E1_Prezentaciya.pdf), [этап 2](docs/Team1_E2_Prezentaciya.pdf), [этап 3](docs/Team1_E3_Prezentaciya.pdf), [ПК](docs/Team1_PK_Prezentaciya.pdf), [этап 4](docs/Team1_E4_Prezentaciya.pdf), [этап 5](docs/Team1_E5_Prezentaciya.pdf), [этап 6](docs/Team1_E6_Prezentaciya.pdf)
 - **Проектная работа, главы 1–6 (этап 6 «Сопровождение», PDF):** [docs/Team1_E6_Soprovozhdenie_v1.2.pdf](docs/Team1_E6_Soprovozhdenie_v1.2.pdf) (версия 1.2; прежние версии: [v1.1](docs/Team1_E6_Soprovozhdenie_v1.1.pdf), [v1](docs/Team1_E6_Soprovozhdenie_v1.pdf)) — раздел 5.6 (приёмка и SLA) и глава 6: реестр запросов на изменение, план релизов, регламент поддержки, WBS и диаграмма Гантта, оценка PERT и бюджет, реестр рисков
 - Проектная работа, главы 1–5 (этап 5 «Внедрение», PDF): [docs/Team1_E5_Vnedrenie_v2.pdf](docs/Team1_E5_Vnedrenie_v2.pdf) (версия 2, сдана в LMS; прежняя: [v1](docs/Team1_E5_Vnedrenie_v1.pdf)) — глава 5 и инструкции пользователей (приложение Е)
