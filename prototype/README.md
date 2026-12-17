@@ -1,6 +1,10 @@
 # Прототип
 
-Прототип в Figma: https://www.figma.com/proto/rmpJx3sDMnKO9yX4EyJlqL/?node-id=1-2&starting-point-node-id=1%3A2&scaling=scale-down&content-scaling=fixed&page-id=0%3A1
+Прототип в Figma, версия 4 (13.12.2026, 16 экранов, два сценария: «Студент: вход и заказ» и «Сотрудник и администратор»): https://www.figma.com/proto/rmpJx3sDMnKO9yX4EyJlqL/?node-id=9-3&starting-point-node-id=9%3A3&scaling=scale-down&content-scaling=fixed&page-id=9%3A2
+
+Экраны версии 4 сняты с `prototype.html`. Вход сотрудника: кнопка «Войти» открывает панель (kassa1), нажатие на поле логина открывает кабинет администратора (admin).
+
+Версия 2 (этап 3): https://www.figma.com/proto/rmpJx3sDMnKO9yX4EyJlqL/?node-id=1-2&starting-point-node-id=1%3A2&scaling=scale-down&content-scaling=fixed&page-id=0%3A1
 
 Ссылка открывается без входа в Figma. Исходный файл: https://www.figma.com/design/rmpJx3sDMnKO9yX4EyJlqL
 
